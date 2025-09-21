@@ -11,11 +11,22 @@ let package = Package(
         .library(
             name: "RamusDomainKit",
             targets: ["RamusDomainKit"]
+        ),
+        .executable(
+            name: "ramusrsfinspect",
+            targets: ["RamusRSFInspect"]
         )
     ],
     targets: [
         .target(
             name: "RamusDomainKit"
+        ),
+        .executableTarget(
+            name: "RamusRSFInspect",
+            dependencies: ["RamusDomainKit"],
+            swiftSettings: [
+                .unsafeFlags(["-parse-as-library"])
+            ]
         ),
         .testTarget(
             name: "RamusDomainKitTests",

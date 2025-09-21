@@ -12,14 +12,18 @@ Deliver a native macOS application that preserves critical Ramus capabilities wh
 ## Completed
 - Legacy feature inventory captured in `docs/legacy-java-functionality.md`.
 - Roadmap and technology stack formalized in `docs/swift-migration-plan.md`.
-- Confirmed `.rsf` archives are ZIP + XML dumps (sample: `/Users/inv1x/Downloads/ПР3.rsf`) and documented formats in the inventory.
+- Confirmed `.rsf` archives are ZIP + XML dumps (sample: available in Packages/RamusDomainKit/Tests/Fixtures) and documented formats in the inventory.
 - Decided to drop `.rms` support in the Swift app; only `.rsf` compatibility carries forward.
 - Created the SwiftUI app scaffold in `ramus-macos/` along with test bundles.
 - Bootstrapped the `Packages/RamusDomainKit` Swift package with initial domain models and XCTest coverage.
 - Linked `RamusDomainKit` into the macOS app target and exercised it from `ContentView`.
 - Added `RAMUS_FIXTURE_DIR` environment variable to the shared XCTest plan to standardize fixture discovery.
-- Seeded `Packages/RamusDomainKit/Tests/Fixtures` with legacy `.rsf` samples copied from `/Users/inv1x/Documents/МИРЭА/5 семестр/МБП/ramus`.
+- Seeded `Packages/RamusDomainKit/Tests/Fixtures` with legacy `.rsf` samples.
 - Migrated legacy macOS icon assets into `ramus-macos/Assets.xcassets/AppIcon.appiconset`.
+- Implemented the `ramusrsfinspect` CLI for quick `.rsf` inspection backed by the shared parser.
+- Parser tests now auto-configure their fixture directory, simplifying `swift test` usage.
+- Enhanced `ramusrsfinspect` to report top qualifiers, named element counts, and attribute plugin breakdowns.
+- Documented the Java-side XML pipeline (`TableToXML`/`XMLToTable`, `FileIEngineImpl.saveToFile`) to guide future Swift readers/writers of `.rsf` archives.
 
 ## In Flight
 - Model core domain concepts (elements, qualifiers, journal) for Swift packages.
@@ -27,7 +31,7 @@ Deliver a native macOS application that preserves critical Ramus capabilities wh
 - Design the `.rsf` parsing pipeline and data mapping strategy.
 
 ## Up Next
-1. Build a Swift CLI spike that loads `.rsf` files and prints key metadata (counts, names, qualifiers).
+1. Expand RSF parsing beyond summary counts (hydrate models, validate against fixtures).
 2. Map Java plugin categories to Swift module boundaries (domain, UI, integrations).
 3. Design the replacement autosave/session mechanism to supersede `.rms` copies.
 

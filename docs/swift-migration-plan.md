@@ -23,6 +23,7 @@ This document pairs the long-term migration roadmap with concrete technology cho
 ## Workspace Layout (current)
 - `ramus-macos/` – SwiftUI app scaffold generated from the macOS App template (SwiftUI interface + SwiftData).
 - `Packages/RamusDomainKit/` – Swift Package containing the embryonic domain models (`RamusProject`, `Qualifier`, `Element`, etc.) and XCTest-based unit tests.
+- `Packages/RamusDomainKit/Sources/RamusRSFInspect/` – executable CLI target (`ramusrsfinspect`) for inspecting `.rsf` archives using the shared domain-layer code.
 - `ramus-macos(Tests|UITests)/` – default Xcode test bundles ready to host UI harnesses once the app layer evolves.
 
 ## Migration Phases
@@ -30,8 +31,8 @@ This document pairs the long-term migration roadmap with concrete technology cho
    - Port core concepts (elements, qualifiers, attributes, journal commands) into `RamusDomainKit` Swift package (initial scaffolding in place).
    - Build parity tests driven by fixtures exported from the Java engine (current unit tests only verify model bootstrapping).
 2. **RSF Compatibility**
-   - Implement `.rsf` reader/writer capable of loading files like `/Users/inv1x/Downloads/ПР3.rsf`.
-   - Validate schema coverage (elements, qualifiers, attributes, preferences) and expose a Swift CLI inspector.
+   - Implement `.rsf` reader/writer capable of loading files like ones available in Packages/RamusDomainKit/Tests/Fixtures.
+   - Validate schema coverage (elements, qualifiers, attributes, preferences) and expose a Swift CLI inspector (currently reports element distribution and attribute plugin breakdown).
 3. **Session & Autosave**
    - Replace the Java-era `.rms` session copy with a Swift-native autosave/recovery mechanism (e.g., new autosave bundles or Core Data checkpoints).
 4. **Diagram Engine**

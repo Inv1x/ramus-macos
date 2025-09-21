@@ -10,6 +10,8 @@ Comprehensive reference for the historic Java-based Ramus application (`master` 
 
 ## Project File Formats
 - **`.rsf` (primary project format)** – ZIP archive of XML table dumps (`data/elements.xml`, `data/attributes.xml`, etc.) produced/consumed by `FileIEngineImpl`. All user-facing open/save flows—including qualifier import/export—use `.rsf` only. Future Swift tooling must treat `.rsf` as the authoritative interchange format.
+-   Each table XML contains a `<fields>` section describing column order (`id` indexes, database column names, SQL types) followed by `<data><row>` entries whose `<f id="n">value</f>` nodes map back to fields. Binary columns are hex-encoded. Metadata such as `generate-from-table`, `generate-time`, and the table prefix is written on the root `<table>` element.
+-   Non-table content includes `data/application_metadata.xml`, `data/sequences.xml`, branch snapshots, and any plugin-specific persistent tables (written under `data/<plugin>/`). Attachments and binary streams are stored outside the `data/` tree to avoid collision, mirroring the Java engine's extracted stream cache.
 - **`.rms` (session cache)** – Temporary ZIP copy created inside the engine (see `FileIEngineImpl.open` and `Runner.recoverySession`). Used solely for crash recovery journaling (`sessionPath/source.rms`); never exposed to users. The Swift rewrite can replace this with a native session mechanism and drop `.rms` compatibility.
 
 ## Module Reference
@@ -21,7 +23,7 @@ Each module name matches its Gradle project (`:<name>`). Paths are relative to t
 
 ### `:core`
 - **Path**: `core/src/main/java/com/ramussoft/core`
-- **Summary**: Implements the domain engine (`IEngineImpl`, `FileIEngineImpl`) for manipulating Ramus projects, enforcing integrity, evaluating attributes, and coordinating persistence with the database layer. Provides branching logic, command execution, and infrastructure for project files.
+- **Summary**: Implements the domain engine (`IEngineImpl`, `FileIEngineImpl`) for manipulating Ramus projects, enforcing integrity, evaluating attributes, and coordinating persistence with the database layer. Provides branching logic, command execution, and infrastructure for project files. The save/load pipeline serialises database tables via `TableToXML` (dumping rows with ordered field metadata) and restores them with `XMLToTable`, so Swift parity must replicate this schema-aware conversion.
 
 ### `:database-storage`
 - **Path**: `database-storage/src/main/java/com/ramussoft/jdbc`
