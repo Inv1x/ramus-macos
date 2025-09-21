@@ -1,0 +1,45 @@
+{
+  "configurations" : [
+    {
+      "id" : "E43D9402-D6F7-4382-9F3A-CCF0896B1B35",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "environmentVariables" : [
+      {
+        "isEnabled" : true,
+        "key" : "RAMUS_FIXTURE_DIR",
+        "value" : "$(PROJECT_DIR)\/Packages\/RamusDomainKit\/Tests\/Fixtures"
+      }
+    ],
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:ramus-macos.xcodeproj",
+      "identifier" : "0174E5572E800CAD006E36F0",
+      "name" : "ramus-macos"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:ramus-macos.xcodeproj",
+        "identifier" : "0174E5662E800CAE006E36F0",
+        "name" : "ramus-macosTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:ramus-macos.xcodeproj",
+        "identifier" : "0174E5702E800CAE006E36F0",
+        "name" : "ramus-macosUITests"
+      }
+    }
+  ],
+  "version" : 1
+}
